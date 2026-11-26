@@ -1,4 +1,5 @@
 import torch
+import gc
 from typing import TypedDict, List
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 from langgraph.graph import StateGraph, END
@@ -15,9 +16,13 @@ class AgentState(TypedDict):
 
 
 class LocalQwenLLM:
-    """Wrapper for Qwen2.5-7B-Instruct (4-bit on GPU, float32 fallback on CPU)."""
+    """Wrapper for Qwen2.5-3B-Instruct (4-bit on GPU, optimized for T4 memory)."""
 
-    def __init__(self, model_id: str = "Qwen/Qwen2.5-7B-Instruct"):
+    def __init__(self, model_id: str = "Qwen/Qwen2.5-3B-Instruct"):
+        # Clear CUDA cache before loading
+        torch.cuda.empty_cache()
+        gc.collect()
+
         self.tokenizer = AutoTokenizer.from_pretrained(model_id)
         if torch.cuda.is_available():
             bnb_config = BitsAndBytesConfig(
@@ -29,7 +34,7 @@ class LocalQwenLLM:
             self.model = AutoModelForCausalLM.from_pretrained(
                 model_id,
                 quantization_config=bnb_config,
-                device_map="auto",
+                device_map={"": 0},
             )
         else:
             self.model = AutoModelForCausalLM.from_pretrained(
