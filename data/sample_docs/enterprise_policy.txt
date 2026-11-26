@@ -1,0 +1,10 @@
+# Enterprise AI & Engineering Handbook - 2026
+
+## 1. Remote Work and Security Policy
+Employees are permitted to work remotely up to 3 days per week. All production database access and LLM API endpoints must be accessed exclusively through the corporate WireGuard VPN. Storing customer PII (Personally Identifiable Information) in unencrypted local storage or sending sensitive enterprise data to public third-party LLM APIs without anonymization is strictly prohibited.
+
+## 2. AI Model Deployment Standards
+All machine learning and generative AI microservices must be containerized using Docker and deployed via Kubernetes. Models must pass automated hallucination evaluation benchmarks (minimum Faithfulness score of 0.85 on RAGAS) before promotion to the production environment. Standard latency SLA for real-time voice assistants is under 1.5 seconds for time-to-first-token (TTFT).
+
+## 3. قوانین مرخصی و ساعات کاری (Persian HR Policy)
+ساعت کاری شناور شرکت از ساعت ۸:۰۰ تا ۱۰:۰۰ صبح آغاز می‌شود و کارمندان موظف به تکمیل ۸ ساعت کاری روزانه هستند. هر کارمند در سال دارای ۲۶ روز مرخصی استحقاقی و تا سقف ۵ روز مرخصی استعلاجی بدون نیاز به گواهی پزشکی است. درخواست‌های مرخصی بیش از ۳ روز متوالی باید حداقل یک هفته زودتر در سامانه اتوماسیون اداری ثبت و به تأیید مدیر فنی برسد.
